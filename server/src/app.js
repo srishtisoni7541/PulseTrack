@@ -5,6 +5,7 @@ import authRoutes from "./routes/auth.routes.js";
 import employeeRoutes from "./routes/employee.routes.js";
 import organizationRoutes from './routes/organization.routes.js';
 import enrollmentRoutes from "./routes/enrollment.routes.js";
+import extensionRoutes from './routes/extension.routes.js';
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/employee",employeeRoutes);
 app.use("/api/admin/organization",organizationRoutes);
 app.use("/api/admin/enrollment",enrollmentRoutes);
+app.use("/api/extension",extensionRoutes);
 // 404 handler
 app.use((req, res) => {
   res.status(404).json({
