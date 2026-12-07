@@ -4,6 +4,7 @@ import helmet from "helmet";
 import authRoutes from "./routes/auth.routes.js";
 import employeeRoutes from "./routes/employee.routes.js";
 import organizationRoutes from './routes/organization.routes.js';
+import enrollmentRoutes from "./routes/enrollment.routes.js";
 
 const app = express();
 
@@ -35,6 +36,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/employee",employeeRoutes);
 app.use("/api/admin/organization",organizationRoutes);
+app.use("/api/admin/enrollment",enrollmentRoutes);
 // 404 handler
 app.use((req, res) => {
   res.status(404).json({
